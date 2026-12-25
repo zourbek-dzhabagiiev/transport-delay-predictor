@@ -45,7 +45,7 @@ CatBoost ошибается на треть меньше лучшего прос
 - **ML** ([ml/](ml/), [scripts/](scripts/)). Признаки по телеметрии (скорость, простой, свежесть GPS, участок до остановки), сопоставление GPS с остановками, CatBoost против линейной регрессии с выбором по кросс-валидации с разбиением по ТС, вероятность опоздания, пересчёт «что если». Модель считается на чистом Python из JSON, CatBoost для запуска не нужен.
 - **Инфраструктура.** Запуск одной командой через Docker Compose, nginx, описание API в OpenAPI, CI в GitHub Actions (Python 3.10 и 3.12, типы, линтер, тесты и сборка фронтенда), генератор синтетических данных.
 
-В проекте около 2700 строк Python, около 1800 строк TypeScript и около 1200 строк тестов: 62 теста Python и 28 тестов фронтенда.
+В проекте около 2700 строк Python, около 1800 строк TypeScript и около 1200 строк тестов: 64 теста Python и 28 тестов фронтенда.
 
 ## Запуск одной командой
 
@@ -69,7 +69,7 @@ docker compose up --build
 docker compose exec api python -m scripts.replay_ndtp --delay-s 0.02
 ```
 
-На карте появится ТС 7001 и уведомление о новом алерте. В карточке цель «ост. «Речной спуск»», прогноз около +3 мин 57 с, в журнале шесть активных алертов. Режим называется «Эмулятор», потому что принимает поток так же, как принял бы его от эмулятора трекеров. В репозитории поток играет скрипт `replay_ndtp`.
+На карте появится ТС 7001 и уведомление о новом алерте. В карточке цель «Речной спуск», прогноз около +3 мин 57 с, в журнале шесть активных алертов. Режим называется «Эмулятор», потому что принимает поток так же, как принял бы его от эмулятора трекеров. В репозитории поток играет скрипт `replay_ndtp`.
 
 Пошаговое описание обоих сценариев, запуск без Docker и команды проверок: [DEMO.md](DEMO.md).
 
@@ -138,7 +138,7 @@ flowchart LR
 
 ```bash
 python3 -m scripts.generate_data
-python3 -B -m unittest backend.test_{alerts,api,explain,export_demo,history,live,matching,ndtp,whatif} ml.test_{boundary,features,models,route}
+python3 -B -m unittest backend.test_{alerts,api,explain,export_demo,history,live,matching,ndtp,stop_names,whatif} ml.test_{boundary,features,models,route}
 python3 -m scripts.generate_submission && python3 -m scripts.generate_submission --check
 npm --prefix frontend ci && npm --prefix frontend run typecheck && npm --prefix frontend run lint && npm --prefix frontend test && npm --prefix frontend run build
 ```

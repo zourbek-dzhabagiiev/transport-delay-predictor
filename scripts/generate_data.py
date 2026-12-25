@@ -91,7 +91,7 @@ def build_routes(seed: int) -> list[dict]:
             angle = 2 * pi * index / len(names)
             stretch = 1 + 0.22 * sin(3 * angle + number) + rng.uniform(-0.04, 0.04)
             point = offset((lat, lon), radius * stretch * sin(angle), radius * 1.25 * stretch * cos(angle))
-            stops.append((round(point[0], 7), round(point[1], 7), f"ост. «{name}»"))
+            stops.append((round(point[0], 7), round(point[1], 7), name))
         # Legs planned faster than traffic allows are where delays grow.
         plan_speeds = [rng.uniform(20, 29) for _ in stops]
         routes.append({"stops": stops, "plan_speeds": plan_speeds})

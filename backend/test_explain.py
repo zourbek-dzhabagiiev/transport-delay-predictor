@@ -74,7 +74,7 @@ class ExplainTest(unittest.TestCase):
     def test_documented_history_case(self):
         case = HistoryForecasts().at("7001", parse_timestamp_ns("2026-03-06 07:45:00"))
 
-        self.assertEqual(case["problemSegment"], "«ост. «Школа искусств»» – «ост. «Ореховый сад»»")
+        self.assertEqual(case["problemSegment"], "«Школа искусств» – «Ореховый сад»")
         self.assertEqual(case["patterns"], ["Отставание растёт"])
         self.assertEqual(sum(item["effectS"] for item in case["factors"]), round(case["forecastS"]))
 
