@@ -212,5 +212,5 @@ python3 -B -m unittest backend.test_explain
 Все тесты:
 
 ```sh
-python3 -B -m unittest backend.test_{alerts,api,explain,history,live,matching,ndtp,whatif} ml.test_{boundary,features,models,route}
+python3 -B -m unittest backend.test_{alerts,api,explain,export_demo,history,live,matching,ndtp,whatif} ml.test_{boundary,features,models,route}
 ```

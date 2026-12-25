@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import type { ShellContext } from '../layout/AppShell'
-import { api, isHttpMode } from '../data'
+import { api, isDemo, isHttpMode } from '../data'
 import { formatDelay } from '../lib/format'
 import { Button } from '../components/Button'
 import type { DataSource, ModelForecast, WhatIf, WhatIfChanges, WhatIfInput } from '../types/domain'
@@ -52,9 +52,15 @@ export function ScenariosScreen() {
     const value = parse(fields[field.name])
     if (value !== null && within(value, field)) changes[field.name] = value
   }
-  const requested = isHttpMode && vehicle && vehicle.forecastS !== null ? vehicle.trId : null
+  const requested = isHttpMode && !isDemo && vehicle && vehicle.forecastS !== null ? vehicle.trId : null
   const whatIf = useWhatIf(requested, JSON.stringify(changes), status.source, snapshot.status === 'ready' ? snapshot.data.snapshotT : '')
 
+  if (isDemo) return (
+    <div className="panel scenario">
+      <h2>Что если</h2>
+      <p>В онлайн-демо нет backend, поэтому прогноз не пересчитывается. «Что если» работает при запуске проекта с backend.</p>
+    </div>
+  )
   if (snapshot.status === 'loading') return <p aria-busy="true">Загрузка…</p>
   if (snapshot.status === 'error') return <p>Данные для сценария недоступны.</p>
   if (!vehicle) return <p>В этом срезе нет транспорта.</p>

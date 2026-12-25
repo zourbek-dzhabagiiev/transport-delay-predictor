@@ -45,7 +45,7 @@ CatBoost ошибается на треть меньше лучшего прос
 - **ML** ([ml/](ml/), [scripts/](scripts/)). Признаки по телеметрии (скорость, простой, свежесть GPS, участок до остановки), сопоставление GPS с остановками, CatBoost против линейной регрессии с выбором по кросс-валидации с разбиением по ТС, вероятность опоздания, пересчёт «что если». Модель считается на чистом Python из JSON, CatBoost для запуска не нужен.
 - **Инфраструктура.** Запуск одной командой через Docker Compose, nginx, описание API в OpenAPI, CI в GitHub Actions (Python 3.10 и 3.12, типы, линтер, тесты и сборка фронтенда), генератор синтетических данных.
 
-В проекте около 2700 строк Python, около 1800 строк TypeScript и около 1200 строк тестов: 57 тестов Python и 22 теста фронтенда.
+В проекте около 2700 строк Python, около 1800 строк TypeScript и около 1200 строк тестов: 62 теста Python и 28 тестов фронтенда.
 
 ## Запуск одной командой
 
@@ -138,7 +138,7 @@ flowchart LR
 
 ```bash
 python3 -m scripts.generate_data
-python3 -B -m unittest backend.test_{alerts,api,explain,history,live,matching,ndtp,whatif} ml.test_{boundary,features,models,route}
+python3 -B -m unittest backend.test_{alerts,api,explain,export_demo,history,live,matching,ndtp,whatif} ml.test_{boundary,features,models,route}
 python3 -m scripts.generate_submission && python3 -m scripts.generate_submission --check
 npm --prefix frontend ci && npm --prefix frontend run typecheck && npm --prefix frontend run lint && npm --prefix frontend test && npm --prefix frontend run build
 ```

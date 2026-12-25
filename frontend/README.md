@@ -27,6 +27,8 @@ npm run dev        # запускает сервер разработки
 
 Для автономного демо с прежними заглушками запустите `VITE_API_MODE=mock npm run dev`. Полный сценарий с алертами и живым потоком описан в [DEMO.md](../DEMO.md).
 
+Онлайн-демо на GitHub Pages собирается с `VITE_API_MODE=demo`: вместо backend приложение читает его ответы, заранее сохранённые скриптом `backend/export_demo.py`. Шаги сборки описаны в [pages.yml](../.github/workflows/pages.yml).
+
 Сервер разработки компилирует TypeScript и JSX и отдаёт страницу по HTTP.
 Для просмотра готовой сборки выполните `npm run build && npm run preview` и откройте [предпросмотр](http://127.0.0.1:4173/).
 

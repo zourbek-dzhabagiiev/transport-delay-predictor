@@ -141,7 +141,7 @@ curl -fsS 'http://127.0.0.1:8000/api/v1/alerts?source=emulator'
 Тесты backend и ML-модуля, ожидается `OK` (57 тестов), нужны данные из `python3 -m scripts.generate_data`:
 
 ```bash
-python3 -B -m unittest backend.test_{alerts,api,explain,history,live,matching,ndtp,whatif} ml.test_{boundary,features,models,route}
+python3 -B -m unittest backend.test_{alerts,api,explain,export_demo,history,live,matching,ndtp,whatif} ml.test_{boundary,features,models,route}
 ```
 
 Фронтенд (22 теста, типы, линтер, сборка):
