@@ -17,8 +17,9 @@ const mockSnapshot: Snapshot = {
 }
 
 /**
- * Мок-реализация: данные собраны из настоящего датасета скриптом scripts/build_mock_data.py.
- * Прогноз в них ИМИТАЦИЯ (см. скрипт), пока нет ML-модуля.
+ * Мок-реализация для работы над интерфейсом без backend: данные собраны из синтетического набора
+ * скриптом scripts/build_mock_data.py. Прогноз в них имитация (см. скрипт);
+ * MAE здесь офлайн-оценка сохранённой модели, а не ошибка этих прогнозов.
  */
 export const mockApi: DispatcherApi = {
   getSnapshot: () => wait(mockSnapshot),
@@ -32,7 +33,9 @@ export const mockApi: DispatcherApi = {
       connection: 'online',
       source: 'emulator',
       lastUpdateAt: mockSnapshot.snapshotT,
-      maeS: 75,
-      baselineMaeS: 93,
+      maeS: 56.74,
+      baselineMaeS: 98.95,
+      maeScope: 'offline',
+      maeSplit: 'test',
     }),
 }

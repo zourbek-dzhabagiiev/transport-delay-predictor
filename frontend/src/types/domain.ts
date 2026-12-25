@@ -117,7 +117,7 @@ export interface SystemStatus {
   lastUpdateAt: string
   /** MAE модели в секундах, с областью оценки в maeScope. */
   maeS: number | null
-  /** MAE базового прогноза cur_dev_s (из README ≈ 93 c) */
+  /** MAE базового прогноза cur_dev_s в той же области оценки */
   baselineMaeS: number | null
   maeScope?: 'offline' | null
   maeSplit?: string | null
